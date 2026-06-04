@@ -30,11 +30,17 @@ public class BookingService {
 
         var room = roomClient.getRoomById(bookingDTO.roomId());
 
+         if(room == null) {
+            return "Room not found";
+        }
+
         UserDTO user = userClient.getUserByUsername(bookingDTO.username());
 
         if (user == null) {
             return "User not found";
         }
+
+       
 
         if (bookingRepository.existsByRoomIdAndCheckInLessThanAndCheckOutGreaterThan(
                 bookingDTO.roomId(),
