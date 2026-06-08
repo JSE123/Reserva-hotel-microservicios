@@ -34,8 +34,8 @@ public class BookingController {
 
     // Endpoint to create a new booking
     @PostMapping("/create")
-    public ResponseEntity<String> createBooking(@Valid @RequestBody createBookingDTO bookingDTO) {
-        return ResponseEntity.ok(bookingService.createBooking(bookingDTO));
+    public ResponseEntity<?> createBooking(@Valid @RequestBody createBookingDTO bookingDTO) {
+        return bookingService.createBooking(bookingDTO);
     }
 
 

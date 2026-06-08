@@ -2,6 +2,7 @@ package com.hotel.booking.service;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.hotel.booking.client.RoomClient;
@@ -26,21 +27,28 @@ public class BookingService {
 
     private final UserClient userClient;
 
-    public String createBooking(createBookingDTO bookingDTO) {
+    public ResponseEntity<?> createBooking(createBookingDTO bookingDTO) {
 
         var room = roomClient.getRoomById(bookingDTO.roomId());
 
+<<<<<<< Updated upstream
+=======
+         if(room == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+>>>>>>> Stashed changes
         UserDTO user = userClient.getUserByUsername(bookingDTO.username());
 
         if (user == null) {
-            return "User not found";
+            return ResponseEntity.notFound().build();
         }
 
         if (bookingRepository.existsByRoomIdAndCheckInLessThanAndCheckOutGreaterThan(
                 bookingDTO.roomId(),
                 bookingDTO.checkOutDate(),
                 bookingDTO.checkInDate())) {
-            return "Room is not available for booking";
+            return ResponseEntity.badRequest().body("Room is not available for booking");
         }
 
         // calculate total amount
@@ -59,7 +67,9 @@ public class BookingService {
         roomClient.occupyRoom(bookingDTO.roomId());
 
         bookingRepository.save(booking);
-        return "Booking created for room: " + room.name();
+        
+        // return "Booking created for room: " + room.name();
+        return ResponseEntity.ok().body("Booking created for room: " + room.name());
     }
 
     public List<BookingDTO> getAllBookings() {
